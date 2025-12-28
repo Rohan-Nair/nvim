@@ -627,4 +627,28 @@ require("lazy").setup({
 			indent = { enable = true, disable = { "ruby" } },
 		},
 	},
+
+	-- GitHub Copilot (inline suggestions only)
+	{
+		"zbirenbaum/copilot.lua",
+		cmd = "Copilot",
+		event = "InsertEnter",
+		config = function()
+			require("copilot").setup({
+				suggestion = {
+					enabled = true,
+					auto_trigger = true,
+					keymap = {
+						accept = "<C-l>", -- Ctrl+L to accept suggestion
+						next = "<M-]>", -- Alt+] next suggestion
+						prev = "<M-[>", -- Alt+[ previous suggestion
+						dismiss = "<C-]>", -- Ctrl+] dismiss suggestion
+					},
+				},
+				panel = {
+					enabled = false, -- Panel disabled, inline only
+				},
+			})
+		end,
+	},
 })
