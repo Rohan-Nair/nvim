@@ -6,6 +6,7 @@ vim.keymap.set("n", "<leader>pv", "<cmd>Ex <CR>")
 vim.keymap.set("n", "<leader>ff", "<cmd>Oil .<CR>")
 vim.keymap.set("n", "<leader>x", ":.lua<CR>")
 vim.keymap.set("v", "<leader>x", ":.lua<CR>")
+vim.keymap.set({ "n" }, "<leader>cc", "gcc", { remap = true })
 
 -- remaps
 vim.keymap.set("n", "H", "^")
@@ -49,7 +50,7 @@ vim.opt.expandtab = true
 
 vim.opt.smartindent = true
 
-vim.opt.wrap = false
+vim.opt.wrap = true
 
 vim.opt.swapfile = false
 vim.opt.backup = false
@@ -587,12 +588,43 @@ require("lazy").setup({
 		"windwp/nvim-ts-autotag",
 		ft = {
 			"javascript",
-			"javscriptreact",
+			"javascriptreact",
 			"typescript",
 			"typescriptreact",
 		},
 		config = function()
 			require("nvim-ts-autotag").setup()
 		end,
+	},
+	{ -- Highlight, edit, and navigate code
+		"nvim-treesitter/nvim-treesitter",
+		build = ":TSUpdate",
+		main = "nvim-treesitter.configs", -- Sets main module to use for opts
+		-- [[ Configure Treesitter ]] See `:help nvim-treesitter`
+		opts = {
+			ensure_installed = {
+				"bash",
+				"c",
+				"diff",
+				"html",
+				"lua",
+				"luadoc",
+				"markdown",
+				"markdown_inline",
+				"query",
+				"vim",
+				"vimdoc",
+			},
+			-- Autoinstall languages that are not installed
+			auto_install = true,
+			highlight = {
+				enable = true,
+				-- Some languages depend on vim's regex highlighting system (such as Ruby) for indent rules.
+				--  If you are experiencing weird indenting issues, add the language to
+				--  the list of additional_vim_regex_highlighting and disabled languages for indent.
+				additional_vim_regex_highlighting = { "ruby" },
+			},
+			indent = { enable = true, disable = { "ruby" } },
+		},
 	},
 })
