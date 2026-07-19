@@ -639,7 +639,8 @@ require("lazy").setup({
 					enabled = true,
 					auto_trigger = true,
 					keymap = {
-						accept = "<C-l>", -- Ctrl+L to accept suggestion
+						-- change accept to use leader key + l
+						accept = "<M-l>",
 						next = "<M-]>", -- Alt+] next suggestion
 						prev = "<M-[>", -- Alt+[ previous suggestion
 						dismiss = "<C-]>", -- Ctrl+] dismiss suggestion
@@ -647,6 +648,10 @@ require("lazy").setup({
 				},
 				panel = {
 					enabled = false, -- Panel disabled, inline only
+				},
+				filetypes = {
+					markdown = true, -- Enable for markdown files
+					help = true, -- Enable for help files
 				},
 			})
 		end,
